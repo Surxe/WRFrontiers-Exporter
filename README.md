@@ -77,6 +77,9 @@ copies it to `OUTPUT_MAPPER_FILE`. The mechanism is OS-specific:
   mapper file and the steam download
 - One run exports the assets (JSON, UI icons as PNG, localization), the meshes (`.uemodel`), the
   released maps (into `OUTPUT_DATA_DIR/map-export/`) and the game's `.ini` config
+- For the rendered robots, it also exports the robot, weapon and module material instances (`MI_*`
+  JSON: each part's default paint) and decodes each part's masks (`T_*_M_ID`, `T_*_M`) to PNG.
+  This needs a WRFrontiersDB-CUE4Parse release with branch `feat/robot-materials` (not released yet)
 - Blueprint functions keep their Kismet bytecode (`ScriptBytecode` in the JSON), and each Blueprint
   class is decompiled to pseudo C++ under `OUTPUT_DATA_DIR/blueprint-decompiled/`. This needs a
   WRFrontiersDB-CUE4Parse release after v2.0.0 (branch `feat/blueprint-script`, not released yet)
